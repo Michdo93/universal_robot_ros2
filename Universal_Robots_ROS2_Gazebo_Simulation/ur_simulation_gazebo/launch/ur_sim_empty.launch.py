@@ -292,7 +292,8 @@ def generate_launch_description():
         DeclareLaunchArgument("launch_rviz", default_value="false", description="Launch RViz?")
     )
 
-    robotiq_models_pkg_path = "/home/user/ros2_ws/src/robotiq_85_gripper"
+    #robotiq_models_pkg_path = "/home/user/ros2_ws/src/universal_robot_ros2/robotiq_85_gripper"
+    robotiq_models_pkg_path = "/home/simulations/ros2_sims_ws/src//universal_robot_ros2/robotiq_85_gripper"
 
     if 'GAZEBO_MODEL_PATH' in os.environ:
         os.environ['GAZEBO_MODEL_PATH'] =  os.environ['GAZEBO_MODEL_PATH'] + ':' + robotiq_models_pkg_path
