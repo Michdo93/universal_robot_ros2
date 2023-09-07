@@ -22,7 +22,6 @@ endif()
 
 install(
   DIRECTORY
-    config
     meshes
     urdf
   DESTINATION
