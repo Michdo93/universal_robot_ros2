@@ -11,4 +11,4 @@ export GAZEBO_RESOURCE_PATH=/home/simulations/ros2_sims_ws/src/universal_robot_r
 #export GAZEBO_MODEL_PATH=/home/simulations/ros2_sims_ws/src/t3_foxy/turtlebot3_simulations/turtlebot3_gazebo/models:${GAZEBO_MODEL_PATH}
 export GAZEBO_MODEL_PATH=/home/simulations/ros2_sims_ws/src/universal_robot_ros2/robotnik_sensors:${GAZEBO_MODEL_PATH}
 
-ros2 launch ur_simulation_gazebo test.launch.py
+ros2 launch the_construct_office_gazebo empty_ur3e.launch.xml
