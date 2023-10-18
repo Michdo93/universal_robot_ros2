@@ -12,4 +12,5 @@ export GAZEBO_RESOURCE_PATH=/home/simulations/ros2_sims_ws/src/universal_robot_r
 export GAZEBO_MODEL_PATH=/home/simulations/ros2_sims_ws/src/universal_robot_ros2/robotnik_sensors:${GAZEBO_MODEL_PATH}
 
 timeout 45 ros2 launch the_construct_office_gazebo empty_ur3e.launch.xml
+rkill -9 $(pidof gzserver)
 ros2 launch the_construct_office_gazebo empty_ur3e.launch.xml
