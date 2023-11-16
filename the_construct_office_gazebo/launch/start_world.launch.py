@@ -64,7 +64,7 @@ def generate_launch_description():
           default_value=[os.path.join(pkg_box_bot_gazebo, 'worlds', 'starbots_complete.world'), ''],
           description='SDF world file'),
         DeclareLaunchArgument(
-            'verbose', default_value='true',
+            'verbose', default_value='false',
             description='Set "true" to increase messages written to terminal.'
         ),
         gazebo
