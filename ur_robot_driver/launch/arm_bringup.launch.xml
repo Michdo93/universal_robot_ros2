@@ -1,0 +1,21 @@
+<launch>
+	#Arm Parameters
+	<arg name="ur_type" default="ur3e" />
+	<arg name="robot_ip" default="192.168.2.49" />
+	<arg name="launch_rviz" default="false" />
+	<arg name="robot_controller" default="scaled_joint_trajectory_controller" />
+	<arg name="use_tool_communication" default="false" />
+	<arg name="tool_voltage" default="24" />
+	<arg name="tool_tcp_port" default="502" />
+
+	#Arm Drivers
+	<include file="$(find-pkg-share ur_bringup)/launch/ur_control.launch.py">
+		<arg name="ur_type" value="$(var ur_type)" />
+		<arg name="robot_ip" value="$(var robot_ip)" />
+		<arg name="launch_rviz" value="$(var launch_rviz)" />
+		<arg name="robot_controller" value="$(var robot_controller)" />
+		<arg name="use_tool_communication" value="$(var use_tool_communication)" />
+		<arg name="tool_voltage" value="$(var tool_voltage)" />
+		<arg name="tool_tcp_port" value="$(var tool_tcp_port)" />
+	</include>
+</launch>
