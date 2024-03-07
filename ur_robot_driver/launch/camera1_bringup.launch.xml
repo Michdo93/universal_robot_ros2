@@ -1,11 +1,15 @@
 <launch>
 	#Camera Parameters
 	<arg name="depth_module.profile" default="640x480x15" />
+	<arg name="rgb_camera.profile" default="424x240x6" />
 	<arg name="pointcloud.enable" default="true" />
+	<arg name="enable_color" default="true" />
 	<arg name="clip_distance" default="1.0" />
 	<arg name="decimation_filter.enable" default="true" />
 	<arg name="spatial_filter.enable" default="false" />
 	<arg name="temporal_filter.enable" default="false" />
+	<arg name="camera_namespace" default="camera1" />
+	<arg name="camera_name" default="D415" />
 
 	#Camera Drivers
 	<include file="$(find-pkg-share realsense2_camera)/launch/rs_launch.py">
@@ -18,6 +22,6 @@
 	</include>
 
 	#Camera Static TF
-	<include file="$(find-pkg-share ur_robot_driver)/launch/camera_static_tf.launch.py">
+	<include file="$(find-pkg-share ur_robot_driver)/launch/camera1_static_tf.launch.py">
 	</include>
 </launch>
