@@ -7,10 +7,10 @@ processes=$(ps aux | grep ros | grep -v grep | awk '{print $2}')
 for pid in $processes
 do
     echo "Killing process with PID $pid"
-    sudo kill -9 $pid
+    kill -9 $pid
 done
 
-docker-compose down /home/theconstruct/catkin_ws/src/ros1_bridge_docker/docker-compose.yaml
+docker-compose -f /home/theconstruct/catkin_ws/src/ros1_bridge_docker/docker-compose.yaml down &
 
 echo "All processes containing 'ros' have been killed."
 
