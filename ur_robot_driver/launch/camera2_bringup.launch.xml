@@ -1,10 +1,11 @@
 <launch>
 	#Camera Parameters
-	<arg name="depth_module.profile" default="640x480x15" />
+	<!--<arg name="depth_module.profile" default="640x480x15" />-->
+	<arg name="depth_module.profile" default="640x480x30" />
 	<arg name="rgb_camera.profile" default="320x180x6" />
 	<arg name="color_qos" default="SENSOR_DATA" />
-	<arg name="pointcloud.enable" default="false" />
-	<arg name="clip_distance" default="0.7" />
+	<arg name="pointcloud.enable" default="true" />
+	<arg name="clip_distance" default="1.1" />
 	<arg name="decimation_filter.enable" default="true" />
 	<arg name="spatial_filter.enable" default="true" />
 	<arg name="temporal_filter.enable" default="false" />

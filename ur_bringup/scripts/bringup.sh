@@ -13,6 +13,8 @@ docker-compose -f /home/theconstruct/catkin_ws/src/ros1_bridge_docker/docker-com
 sleep 5;
 python3 /home/theconstruct/Documents/ur3e_theconstruct/play_program.py &
 #python3 /home/theconstruct/Documents/ur3e_theconstruct/protective_stop_reset.py &
-#sleep 2;
+sleep 2;
 #ros2 launch ur_robot_driver camera_bringup.launch.xml &
+#ros2 launch ur_robot_driver camera1_bringup.launch.xml &
+ros2 launch ur_robot_driver camera2_bringup.launch.xml & 
 
