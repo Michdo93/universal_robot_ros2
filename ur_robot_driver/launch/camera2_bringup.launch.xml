@@ -1,7 +1,7 @@
 <launch>
 	#Camera Parameters
 	<!--<arg name="depth_module.profile" default="640x480x15" />-->
-	<arg name="depth_module.profile" default="640x480x30" />
+	<arg name="depth_module.profile" default="1280x720x6" />
 	<arg name="rgb_camera.profile" default="320x180x6" />
 	<arg name="color_qos" default="SENSOR_DATA" />
 	<arg name="pointcloud.enable" default="true" />
