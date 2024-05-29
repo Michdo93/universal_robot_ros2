@@ -27,6 +27,6 @@
 	</include>
 
 	#Camera Static TF
-	<include file="$(find-pkg-share ur_robot_driver)/launch/camera1_static_tf.launch.py">
+	<include file="$(find-pkg-share ur_bringup)/launch/camera1_static_tf.launch.py">
 	</include>
 </launch>
