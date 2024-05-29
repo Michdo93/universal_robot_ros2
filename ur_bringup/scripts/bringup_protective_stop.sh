@@ -8,10 +8,7 @@ source $ros_galactic
 source $ros2_ws
 
 ros2 launch ur_robot_driver arm_bringup.launch.xml &
-sleep 3;
-docker-compose -f /home/theconstruct/catkin_ws/src/ros1_bridge_docker/docker-compose.yaml up &
-sleep 5;
+sleep 3
 python3 /home/theconstruct/Documents/ur3e_theconstruct/play_program.py &
-sleep 2;
+sleep 2
 ros2 launch ur_robot_driver camera1_bringup.launch.xml &
-
