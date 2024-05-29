@@ -9,8 +9,8 @@ source $ros2_ws
 
 ros2 launch ur_bringup arm_bringup.launch.xml &
 sleep 3
-python3 /home/ros/ros2_ws/ur3e_theconstruct/play_program.py &
+python3 /home/ros/ros2_ws/src/ur3e_theconstruct/play_program.py &
 sleep 2
-python3 /home/ros/ros2_ws/ur3e_theconstruct/protective_stop_reset.py &
+python3 /home/ros/ros2_ws/src/ur3e_theconstruct/protective_stop_reset.py &
 sleep 2
 ros2 launch ur_bringup camera1_bringup.launch.xml &
