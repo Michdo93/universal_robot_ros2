@@ -19,7 +19,7 @@ else
     echo "protective_stop_reset.py is not running."
 fi
 
-docker-compose -f /home/theconstruct/catkin_ws/src/ros1_bridge_docker/docker-compose.yaml down &
+docker compose -f /home/theconstruct/catkin_ws/src/ros1_bridge_docker/docker-compose.yaml down &
 
 echo "All processes containing 'ros' and 'protective_stop_reset.py' have been killed."
 
