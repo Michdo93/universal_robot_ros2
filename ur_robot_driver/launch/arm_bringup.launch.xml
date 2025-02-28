@@ -18,4 +18,8 @@
 		<arg name="tool_voltage" value="$(var tool_voltage)" />
 		<arg name="tool_tcp_port" value="$(var tool_tcp_port)" />
 	</include>
+	
+	# Aruco Marker TF
+	<include file="$(find-pkg-share ur_robot_driver)/launch/aruco_static_tf.launch.py">
+	</include>
 </launch>

@@ -15,18 +15,22 @@
 	<arg name="temporal_filter.enable" default="false" />
 	<arg name="camera_namespace" default="camera1" />
 	<arg name="camera_name" default="D415" />
+	<arg name="rgb_camera.color_format" default="YUYV" />
+	<arg name="color_qos" default="SENSOR_DATA" />
 
 	#Camera Drivers
 	<include file="$(find-pkg-share realsense2_camera)/launch/rs_launch.py">
 		<arg name="depth_module.profile" value="$(var depth_module.profile)" />
+		<arg name="rgb_camera.profile" value="$(var rgb_camera.profile)" />
 		<arg name="pointcloud.enable" value="$(var pointcloud.enable)" />
 		<arg name="clip_distance" value="$(var clip_distance)" />
 		<arg name="decimation_filter.enable" value="$(var decimation_filter.enable)" />
 		<arg name="spatial_filter.enable" value="$(var spatial_filter.enable)" />
 		<arg name="temporal_filter.enable" value="$(var temporal_filter.enable)" />
+		<arg name="color_qos" value="SENSOR_DATA" />
 	</include>
 
 	#Camera Static TF
-	<include file="$(find-pkg-share ur_robot_driver)/launch/camera1_static_tf.launch.py">
-	</include>
+	<!--<include file="$(find-pkg-share ur_robot_driver)/launch/camera1_static_tf.launch.py">
+	</include>-->
 </launch>
