@@ -15,5 +15,5 @@ python3 /home/theconstruct/Documents/ur3e_theconstruct/play_program.py &
 sleep 2;
 python3 /home/theconstruct/Documents/ur3e_theconstruct/protective_stop_reset.py &
 sleep 2;
-ros2 launch ur_robot_driver camera1_bringup.launch.xml &
+ROS_DOMAIN_ID=1 ros2 launch ur_robot_driver camera1_bringup.launch.xml &
 
