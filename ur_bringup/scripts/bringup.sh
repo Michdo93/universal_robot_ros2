@@ -15,5 +15,7 @@ python3 /home/theconstruct/Documents/ur3e_theconstruct/play_program.py &
 sleep 2;
 python3 /home/theconstruct/Documents/ur3e_theconstruct/protective_stop_reset.py &
 sleep 2;
+/home/theconstruct/git-repo/zenoh-pointcloud/init/zenoh_pointcloud_local_starbots_ur3e.sh &
+sleep 2;
 ROS_DOMAIN_ID=1 ros2 launch ur_robot_driver camera1_bringup.launch.xml &
 
