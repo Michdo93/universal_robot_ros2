@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+  <!--
+  This file defines a simplified model of the OnRobot gripper cable for the UR3e robot.
+  It extends the existing UR3e URDF by adding collision geometries that represent the cable.
+  
+  Usage:
+  1. Include this file in your robot description after the main UR3e URDF is loaded
+  2. Make sure to pass the same prefix parameter that's used for the main robot
+  -->
+  
+  <xacro:macro name="onrobot_cable_extension" params="prefix parent_link">
+    <!-- Cable base attached to the gripper -->
+    <link name="${prefix}cable_base_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.01" length="0.02"/>
+        </geometry>
+        <material name="cable_material">
+          <color rgba="0.2 0.2 0.2 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.012" length="0.025"/>
+        </geometry>
+      </collision>
+    </link>
+    
+    <!-- Joint connecting the cable base to the parent link (usually tool0 or the gripper) -->
+    <joint name="${prefix}cable_base_joint" type="fixed">
+      <parent link="${parent_link}"/>
+      <child link="${prefix}cable_base_link"/>
+      <!-- Adjust this offset to match where the cable attaches to your gripper -->
+      <origin xyz="0 0.025 0.01" rpy="0 ${pi/2} 0"/>
+    </joint>
+    
+    <!-- First cable segment (coming out of gripper) -->
+    <link name="${prefix}cable_segment_1">
+      <visual>
+        <origin xyz="0 0 0.05" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.008" length="0.1"/>
+        </geometry>
+        <material name="cable_material"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.05" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.01" length="0.1"/>
+        </geometry>
+      </collision>
+    </link>
+    
+    <joint name="${prefix}cable_segment_1_joint" type="fixed">
+      <parent link="${prefix}cable_base_link"/>
+      <child link="${prefix}cable_segment_1"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+    
+    <!-- Second cable segment (curved part) -->
+    <link name="${prefix}cable_segment_2">
+      <visual>
+        <origin xyz="0.05 0 0" rpy="0 ${pi/2} 0"/>
+        <geometry>
+          <cylinder radius="0.008" length="0.1"/>
+        </geometry>
+        <material name="cable_material"/>
+      </visual>
+      <collision>
+        <origin xyz="0.05 0 0" rpy="0 ${pi/2} 0"/>
+        <geometry>
+          <cylinder radius="0.01" length="0.1"/>
+        </geometry>
+      </collision>
+    </link>
+    
+    <joint name="${prefix}cable_segment_2_joint" type="fixed">
+      <parent link="${prefix}cable_segment_1"/>
+      <child link="${prefix}cable_segment_2"/>
+      <origin xyz="0 0 0.1" rpy="0 ${pi/2} 0"/>
+    </joint>
+    
+    <!-- Add more segments as needed to represent your specific cable routing -->
+  </xacro:macro>
+  
+  <!-- Example of how to include this in your custom URDF file: -->
+  <!--
+  <xacro:include filename="$(find your_package)/urdf/cable_urdf_extension.urdf.xacro"/>
+  <xacro:onrobot_cable_extension prefix="${prefix}" parent_link="${prefix}tool0"/>
+  -->
+  
+  <!-- Alternative URDF extension with a simplified cable model as a single link -->
+  <xacro:macro name="onrobot_simple_cable" params="prefix parent_link">
+    <link name="${prefix}cable_link">
+      <visual>
+        <origin xyz="0.05 0.03 0.05" rpy="0 0 0"/>
+        <geometry>
+          <!-- Use a box for simplified representation -->
+          <box size="0.1 0.02 0.15"/>
+        </geometry>
+        <material name="cable_material">
+          <color rgba="0.2 0.2 0.2 0.8"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0.05 0.03 0.05" rpy="0 0 0"/>
+        <geometry>
+          <!-- Make collision geometry slightly larger for safety -->
+          <box size="0.12 0.025 0.17"/>
+        </geometry>
+      </collision>
+    </link>
+    
+    <joint name="${prefix}cable_joint" type="fixed">
+      <parent link="${parent_link}"/>
+      <child link="${prefix}cable_link"/>
+      <!-- Adjust this offset to match where the cable attaches to your gripper -->
+      <origin xyz="0 0.01 0" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+</robot>
+
